@@ -1,0 +1,10 @@
+condition,condition_label,description
+1,mid_alpha_low_noise,Mid alpha, low noise virtual tapper
+2,low_alpha_low_noise,Low alpha, low noise virtual tapper
+3,high_alpha_low_noise,High alpha, low noise virtual tapper
+4,mid_alpha_high_noise,Mid alpha, high noise virtual tapper
+5,low_alpha_high_noise,Low alpha, high noise virtual tapper
+6,high_alpha_high_noise,High alpha, high noise virtual tapper
+7,metronomic_partner,Metronomic partner with zero alpha and zero noise
+8,human_tapper,Human tapper condition
+9,human_matched_virtual_tapper,Virtual tapper matched to human-tapper parameters

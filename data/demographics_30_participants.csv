@@ -1,0 +1,31 @@
+participant,Age,Gender,handedness,instruments,years formal,years informal,currently playing,ensemble,tapper,humanMatch alpha,humanMatch beta,humanMatch tknoise
+s01,31,Female,R,"piano, guitar",5,15,Y,N,Susan,0.2,0.01,16
+s02,33,Male,R,"ukelele, violin",7,3,Y,Y,Susan,0.31,0.02,19
+s03,23,Female,R,"piano, ukelele",10,2,Y,N,Susan,0.25,0.11,12
+s04,25,Male,R,saxophone,3,1,N,,Susan,0.32,0.02,17
+s05,38,Male,R,guitar,9,10,Y,Y,Susan,0.34,0.02,14
+s06,34,Male,L,"guitar, bass guitar",0,18,Y,Y,Susan,0.05,0.05,12
+s07,21,Female,L,piano,9,0,N,N,Susan,0.42,0.01,13
+s08,31,Female,L,harmonium,9,7,Y,Y,Susan,0.26,0.13,14
+s09,22,Male,R,"trombone, piano",15,0,Y,Y,Susan,0.29,0.05,16
+s10,23,Male,R,"voice, trumpet",16,0,Y,Y,Susan,0.13,0.11,12
+s11,19,Male,R,piano,10,0,N,Y,Susan,0.67,0.0,13
+s12,21,Female,R,piano,8,0,Y,Y,Tahani,0.09,0.01,29
+s13,21,Female,R,violin,14,0,N,N,Tahani,0.34,0.1,34
+s14,19,Male,R,"piano, clarinet",10,0,Y,Y,Tahani,0.08,0.0,19
+s15,44,Female,L,trombone,14,14,Y,Y,Tahani,0.33,0.0,15
+s16,20,Male,R,"clarinet, saxophone, piano",12,0,Y,Y,Tahani,0.46,0.0,13
+s17,18,Female,R,guitar,4,7,Y,Y,Tahani,0.46,0.0,17
+s18,32,Male,R,piano,7,8,N,Y,Tahani,0.2,0.0,14
+s19,26,Male,R,"clarinet, trombone, guitar",11,7,Y,Y,Tahani,0.4,0.0,19
+s20,23,Female,R,piano,6,7,Y,Y,Tahani,0.19,0.03,17
+s21,36,Male,R,"guitar, bass guitar, keyboard",1,9,Y,Y,Tahani,0.46,0.0,17
+s22,20,Female,R,"violin, piano",16,2,Y,Y,Alex,0.36,0.02,15
+s23,21,Male,R,"piano, guitar, bass, voice",12,0,Y,Y,Alex,0.17,0.04,15
+s24,24,Female,R,piano,18,3,Y,Y,Alex,0.37,0.04,19
+s25,21,Female,R,"voice, percussion",12,16,Y,Y,Alex,0.47,0.03,14
+s26,27,Female,R,"flute, piano, drum",13,3,N,Y,Alex,0.27,0.01,15
+s27,24,Female,R,"guitar, keyboard",6,7,Y,Y,Alex,0.3,0.02,11
+s28,27,Female,R,"clarinet, saxophone, piano",8,0,N,Y,Alex,0.37,0.03,16
+s29,21,Male,R,"guitar, trumpet",16,0,Y,Y,Alex,0.31,0.02,12
+s30,23,Male,L,"guitar, bass, drums",5,15,Y,Y,Alex,0.38,0.02,12
