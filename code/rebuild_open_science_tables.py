@@ -9,17 +9,18 @@ included in analysis tables.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
+import sys
 from collections import Counter
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 
-
-ROOT = Path(__file__).resolve().parents[1]
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PROJECT_ROOT = PACKAGE_ROOT.parent / "Plugin Evaluation Project"
+ROOT = DEFAULT_PROJECT_ROOT
 DATA = ROOT / "data"
 OUT = ROOT / "outputs" / "analysis"
 PARTICIPANTS = [f"s{i:02d}" for i in range(1, 31)]
@@ -35,6 +36,81 @@ CONDITION_LABELS = {
     8: "human_tapper",
     9: "human_matched_virtual_tapper",
 }
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Rebuild open-science tables from the private raw project files. "
+            "The released dataset package already includes rebuilt tables; use "
+            "validate_repository.py to check those files."
+        )
+    )
+    parser.add_argument(
+        "--project-root",
+        type=Path,
+        default=DEFAULT_PROJECT_ROOT,
+        help=(
+            "Path to the full private project folder containing data/demographic, "
+            "data/ratings, and data/tapping. Defaults to the sibling "
+            "'Plugin Evaluation Project' folder used in the original workspace."
+        ),
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=None,
+        help=(
+            "Directory for rebuilt outputs. Defaults to "
+            "<project-root>/outputs/analysis."
+        ),
+    )
+    return parser.parse_args()
+
+
+def configure_paths(project_root: Path, out_dir: Path | None) -> None:
+    global ROOT, DATA, OUT
+    ROOT = project_root.resolve()
+    DATA = ROOT / "data"
+    OUT = out_dir.resolve() if out_dir else ROOT / "outputs" / "analysis"
+
+
+def require_raw_inputs() -> None:
+    required = [
+        DATA / "demographic" / "plugineval_demographics.xlsx",
+        DATA / "ratings",
+        DATA / "tapping",
+    ]
+    missing = [path for path in required if not path.exists()]
+    if missing:
+        print(
+            "This rebuild script needs the private raw project files, which are "
+            "not part of the released dataset package.",
+            file=sys.stderr,
+        )
+        print("Missing required inputs:", file=sys.stderr)
+        for path in missing:
+            print(f"  - {path}", file=sys.stderr)
+        print(
+            "\nTo verify the released dataset package instead, run:\n"
+            "  python3 code/validate_repository.py",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+
+
+def require_python_packages() -> None:
+    global pd
+    try:
+        import pandas as pandas
+    except ModuleNotFoundError as exc:
+        print(
+            "Missing Python package needed for raw rebuild: pandas. Install the "
+            "dependencies listed in requirements-rebuild.txt, then rerun.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2) from exc
+    pd = pandas
 
 
 def as_float(value: str) -> float:
@@ -283,6 +359,11 @@ def summarize_conditions(ratings: pd.DataFrame, tapping: pd.DataFrame) -> pd.Dat
 
 
 def main() -> None:
+    args = parse_args()
+    configure_paths(args.project_root, args.out_dir)
+    require_raw_inputs()
+    require_python_packages()
+
     OUT.mkdir(parents=True, exist_ok=True)
     condition_lookup = build_tapping_condition_lookup()
     demographics = load_demographics()

@@ -32,16 +32,32 @@ folder is available.
 
 ## Reproducibility
 
-The table rebuild script is included at
-`code/rebuild_open_science_tables.py`. In the full project workspace it can be
-run from the project root with:
+The released package can be checked without installing the analysis stack:
 
 ```bash
-python3 "Plugin Evaluation Project/analysis/rebuild_open_science_tables.py"
+python3 code/validate_repository.py
 ```
 
-The script rebuilds the analysis-ready files from the local source data and
-writes them to `Plugin Evaluation Project/outputs/analysis/`.
+This validates the manifest hashes, data-table row counts, condition-code table,
+and audit totals.
+
+The raw-data rebuild script is included at
+`code/rebuild_open_science_tables.py` for auditability. It requires the private
+full project workspace containing raw ratings workbooks, raw tapping CSV files,
+and the demographics workbook. From the parent folder that contains both this
+repository and `Plugin Evaluation Project`, run:
+
+```bash
+python3 code/rebuild_open_science_tables.py \
+  --project-root "../Plugin Evaluation Project" \
+  --out-dir data
+```
+
+Install the optional raw-rebuild dependencies first:
+
+```bash
+python3 -m pip install -r code/requirements-rebuild.txt
+```
 
 ## Data Sensitivity
 

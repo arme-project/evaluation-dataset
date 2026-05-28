@@ -12,16 +12,29 @@ the final sample because there is no corresponding demographics row and no
 tapping data folder. The rebuild script reports this explicitly in the audit
 JSON and excludes `s31` from all analysis tables.
 
-## Rebuild command
+## Validate the released package
 
-From the project root:
+From the dataset repository root:
 
 ```bash
-python3 "Plugin Evaluation Project/analysis/rebuild_open_science_tables.py"
+python3 code/validate_repository.py
 ```
 
-The script writes the following files to
-`Plugin Evaluation Project/outputs/analysis/`:
+This check uses only the Python standard library. It verifies the manifest
+hashes, expected table row counts, condition-code count, and audit totals.
+
+## Rebuild command from private raw files
+
+The raw rebuild requires the full private project workspace. From the dataset
+repository root, run:
+
+```bash
+python3 code/rebuild_open_science_tables.py \
+  --project-root "../Plugin Evaluation Project" \
+  --out-dir data
+```
+
+The script writes the following files to the requested output directory:
 
 - `demographics_30_participants.csv`
 - `ratings_long_30_participants.csv`
